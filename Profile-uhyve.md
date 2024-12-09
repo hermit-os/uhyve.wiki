@@ -1,5 +1,14 @@
 # Profiling of Uhyve
 
+## `perf`
+
+```sh
+> sudo perf record -g -F 12000 target/release/uhyve path/to/my/bin
+> sudo perf script -i perf.data > serial.perf
+```
+
+open `serial.perf` in https://profiler.firefox.com/
+
 ## Valgrind & KCachegrind
 
 1. Add debug info to the release profile in the `Cargo.toml`:
