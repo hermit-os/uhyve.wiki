@@ -1,13 +1,15 @@
 # Profiling of Uhyve
 
-## `perf`
+## Using `perf`
 
 ```sh
 > sudo perf record -g -F 12000 target/release/uhyve path/to/my/bin
 > sudo perf script -i perf.data > serial.perf
 ```
 
-open `serial.perf` in https://profiler.firefox.com/
+Open `serial.perf` in [profiler.firefox.com](https://profiler.firefox.com).
+
+Keep in mind that _both_ the kernel and Uhyve should be built in [release mode](https://doc.rust-lang.org/book/ch14-01-release-profiles.html).
 
 ## Valgrind & KCachegrind
 
