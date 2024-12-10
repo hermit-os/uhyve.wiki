@@ -1,5 +1,3 @@
-# Profiling of Uhyve
-
 ## Using `perf`
 
 ```sh
