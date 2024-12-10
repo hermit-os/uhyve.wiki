@@ -44,7 +44,7 @@ The Uhyve repository ships with a couple of test kernels used for [integration t
 
 ```sh
 cargo build -Zbuild-std=std,panic_abort --target x86_64-unknown-hermit
-``
+```
 
 You should be able to run those kernels with Uhyve:
 
