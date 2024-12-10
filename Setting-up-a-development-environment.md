@@ -51,8 +51,8 @@ cargo build -Zbuild-std=std,panic_abort --target x86_64-unknown-hermit
 You should be able to run those kernels with Uhyve:
 
 ```sh
-uhyve tests/test-kernels/target/debug/create_file
-uhyve tests/test-kernels/target/debug/serial
+uhyve tests/test-kernels/target/x86_64-unknown-hermit/debug/create_file
+uhyve tests/test-kernels/target/x86_64-unknown-hermit/debug/serial
 ```
 
 [**The Cargo Book**](https://doc.rust-lang.org/cargo/) provides additional explanations on [Cargo Targets](https://doc.rust-lang.org/cargo/reference/cargo-targets.html) and [build-std](https://doc.rust-lang.org/cargo/reference/unstable.html#build-std).
