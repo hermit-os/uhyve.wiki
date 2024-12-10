@@ -4,11 +4,11 @@ This guide assumes some familiarity with Git and basic skills with Unix shells (
 
 ## Cloning Hermit repositories
 
-Using [Git](https://git-scm.org), we will clone three repositories: [Uhyve](https://github.com/hermit-os/uhyve), [hermit-rs](https://github.com/hermit-os/hermit-rs) and [the Hermit kernel](https://github.com/hermit-os/kernel).
+Using [Git](https://git-scm.org), we will clone three repositories: [Uhyve](https://github.com/hermit-os/uhyve) and [hermit-rs](https://github.com/hermit-os/hermit-rs).
 
 ```sh
 git clone https://github.com/hermit-os/uhyve.git
-git clone https://github.com/hermit-os/hermit-rs.git
+git clone https://github.com/hermit-os/hermit-rs --recursive-submodules -j8
 git clone https://github.com/hermit-os/kernel.git
 ```
 
@@ -16,16 +16,7 @@ git clone https://github.com/hermit-os/kernel.git
 
 The `hermit-rs` contains many examples of Rust application that can be compiled into a unikernel using Hermit. Although not all of them are guaranteed to work with Uhyve, many of them do - they may be useful on top of the kernels that Uhyve ships with in binary form (under `data/x86_64`) or in its own tests (under `tests/test-kernels`). The repository is also very easy to expand and serves as a good first stepping stone, particularly if you have never compiled an application using Hermit before.
 
-These examples expect a copy of the kernel to be present in `hermit-rs`'s repository root. `hermit-rs` ships with a [submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) of the Hermit kernel, which can be initialized using `git submodule update --init --recursive` inside of the `hermit-rs` directory.
-
-If you need to use a custom version of the kernel (because, for example, you are working on a feature that requires you to modify _both_ the kernel and Uhyve), you could also use the local copy of the kernel that you just cloned.
-
-```sh
-rm -r kernel
-ln -s ../kernel/ kernel
-```
-
-It is a bit of a hack, but it gets the job done.
+These examples expect a copy of the kernel to be present in `hermit-rs`'s repository root. `hermit-rs` ships with a [submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) of the Hermit kernel. It is fetched alongside with `hermit-rs` thanks to the `--recursive-submodules` parameter used above, but, in case you forgot to use it earlier, it can also be fetched using `git submodule update --init --recursive` inside of the `hermit-rs` directory.
 
 ## Compiling kernels locally
 
