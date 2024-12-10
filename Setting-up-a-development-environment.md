@@ -2,7 +2,7 @@ The following instructions will describe how to set up a development environment
 
 ## Cloning Hermit repositories
 
-Using [Git client](git-scm.org), we will clone three repositories: [Uhyve](https://github.com/hermit-os/uhyve), [hermit-rs](https://github.com/hermit-os/hermit-rs) and [the Hermit kernel](https://github.com/hermit-os/kernel).
+Using [Git](https://git-scm.org), we will clone three repositories: [Uhyve](https://github.com/hermit-os/uhyve), [hermit-rs](https://github.com/hermit-os/hermit-rs) and [the Hermit kernel](https://github.com/hermit-os/kernel).
 
 ```sh
 git clone https://github.com/hermit-os/uhyve.git
