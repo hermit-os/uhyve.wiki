@@ -9,7 +9,6 @@ Using [Git](https://git-scm.org), we will clone three repositories: [Uhyve](http
 ```sh
 git clone https://github.com/hermit-os/uhyve.git
 git clone https://github.com/hermit-os/hermit-rs --recursive-submodules -j8
-git clone https://github.com/hermit-os/kernel.git
 ```
 
 ### `hermit-rs` and the kernel
@@ -19,19 +18,6 @@ The `hermit-rs` contains many examples of Rust application that can be compiled 
 These examples expect a copy of the kernel to be present in `hermit-rs`'s repository root. `hermit-rs` ships with a [submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) of the Hermit kernel. It is fetched alongside with `hermit-rs` thanks to the `--recursive-submodules` parameter used above, but, in case you forgot to use it earlier, it can also be fetched using `git submodule update --init --recursive` inside of the `hermit-rs` directory.
 
 ## Compiling kernels locally
-
-More often than not, Hermit applications that were authored in the [Rust programming language](https://rust-lang.org) are not much more complicated than ordinary applications authored in Rust. As an example, we will demonstrate `hermit-rs`'s `hello_world` example kernel.
-
-```rs
-#[cfg(target_os = "hermit")]
-use hermit as _;
-
-fn main() {
-	println!("Hello, world!");
-}
-```
-
-The sole difference compared to an ordinary "Hello, World!" program authored in Rust is the Hermit macro that can be seen in the first two lines.
 
 The Uhyve repository ships with a couple of test kernels used for [integration testing](https://en.wikipedia.org/wiki/Integration_testing) in [tests/test-kernels](https://github.com/hermit-os/uhyve/tree/main/tests/test-kernels). Although it is not required to compile them "by hand" for the tests to work (as `cargo test` takes care of everything for us), you can try compiling them using the following command:
 
