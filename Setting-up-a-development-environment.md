@@ -40,7 +40,7 @@ fn main() {
 
 The sole difference compared to an ordinary "Hello, World!" program authored in Rust is the Hermit macro that can be seen in the first two lines.
 
-The Uhyve repository ships with a couple of test kernels used for [integration testing](https://en.wikipedia.org/wiki/Integration_testing) in [tests/test-kernels](https://github.com/hermit-os/uhyve/tree/main/tests/test-kernels). Although it is not required to compile them "by hand" for the tests to work (as `cargo` takes care of everything for us), you can try compiling them using the following command:
+The Uhyve repository ships with a couple of test kernels used for [integration testing](https://en.wikipedia.org/wiki/Integration_testing) in [tests/test-kernels](https://github.com/hermit-os/uhyve/tree/main/tests/test-kernels). Although it is not required to compile them "by hand" for the tests to work (as `cargo test` takes care of everything for us), you can try compiling them using the following command:
 
 ```sh
 cargo build -Zbuild-std=std,panic_abort --target x86_64-unknown-hermit
