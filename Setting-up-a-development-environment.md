@@ -12,7 +12,7 @@ git clone https://github.com/hermit-os/kernel.git
 
 ### `hermit-rs` and the kernel
 
-The `hermit-rs` contains many Rust applications examples that can be compiled into a unikernel using Hermit, which may be useful for additional testing or development.
+The `hermit-rs` contains many examples of Rust application that can be compiled into a unikernel using Hermit. Although not all of them are guaranteed to work with Uhyve, many of them do - they may be useful on top of the kernels that Uhyve ships with in binary form (under `data/x86_64`) or in its own tests (under `tests/test-kernels`). The repository is also very easy to expand and serves as a good first stepping stone, particularly if you have never compiled an application using Hermit before.
 
 These examples expect a copy of the kernel to be present in `hermit-rs`'s repository root. `hermit-rs` ships with a [submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) of the Hermit kernel, which can be initialized using `git submodule update --init --recursive` inside of the `hermit-rs` directory.
 
