@@ -4,7 +4,7 @@ This guide assumes some familiarity with Git and basic skills with Unix shells (
 
 ## Cloning Hermit repositories
 
-Using [Git](https://git-scm.org), we will clone three repositories: [Uhyve](https://github.com/hermit-os/uhyve) and [hermit-rs](https://github.com/hermit-os/hermit-rs).
+Using [Git](https://git-scm.org), we will clone two repositories: [Uhyve](https://github.com/hermit-os/uhyve) and [hermit-rs](https://github.com/hermit-os/hermit-rs).
 
 ```sh
 git clone https://github.com/hermit-os/uhyve.git
