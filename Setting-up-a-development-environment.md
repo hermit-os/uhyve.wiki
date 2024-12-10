@@ -1,5 +1,7 @@
 The following instructions will describe how to set up a development environment for testing Uhyve against an upstream version of the Hermit kernel _beyond_ the example and test kernels that can be found in Uhyve's repository.
 
+This guide assumes some familiarity with Git and basic skills with Unix shells (such as commands like `cd` or `ln`).
+
 ## Cloning Hermit repositories
 
 Using [Git](https://git-scm.org), we will clone three repositories: [Uhyve](https://github.com/hermit-os/uhyve), [hermit-rs](https://github.com/hermit-os/hermit-rs) and [the Hermit kernel](https://github.com/hermit-os/kernel).
