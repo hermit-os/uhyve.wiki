@@ -33,3 +33,26 @@ uhyve tests/test-kernels/target/x86_64-unknown-hermit/debug/serial
 ```
 
 [**The Cargo Book**](https://doc.rust-lang.org/cargo/) provides additional explanations on [Cargo Targets](https://doc.rust-lang.org/cargo/reference/cargo-targets.html) and [build-std](https://doc.rust-lang.org/cargo/reference/unstable.html#build-std).
+
+## Testing Hermit apps using `cargo run`
+
+As mentioned above, the Uhyve repository ships some binaries that can be used for testing purposes.
+
+```sh
+cargo run -- data/x86_64/rusty_demo
+cargo run -- data/x86_64/hello_world
+cargo run -- data/x86_64/hello_c
+```
+
+### Debugging Hermit apps
+
+Basic support of (single-core) applications is already integrated into Uhyve.
+
+By specifying variable `HERMIT_GDB_PORT=port`, Uhyve is working as gdbserver and is waiting on port `port` for a connection to a gdb.
+For instance, with the following command Uhyve is waiting on port `6677` for a connection.
+
+```bash
+HERMIT_GDB_PORT=6677 uhyve /path_to_the_unikernel/hello_world
+```
+
+In principle, every gdb-capable IDE should be able to debug Hermit applications. (Eclipse, VSCode, ...)
