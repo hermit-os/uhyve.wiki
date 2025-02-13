@@ -1,4 +1,4 @@
-## Using `perf`
+# Using `perf`
 
 ```sh
 > sudo perf record -g -F 12000 target/release/uhyve path/to/my/bin
@@ -9,7 +9,7 @@ Open `serial.perf` in [profiler.firefox.com](https://profiler.firefox.com).
 
 Keep in mind that _both_ the kernel and Uhyve should be built in [release mode](https://doc.rust-lang.org/book/ch14-01-release-profiles.html).
 
-## Valgrind & KCachegrind
+# Valgrind & KCachegrind
 
 1. Add debug info to the release profile in the `Cargo.toml`:
 
