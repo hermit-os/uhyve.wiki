@@ -10,7 +10,7 @@ Limitations:
 
 When the parameter `-s <PORT>` (or the env. variable `HERMIT_GDB_PORT=<PORT>`) is passed to Uhyve, Uhyve enables the GDB server and delays the execution until a client connects to that server.
 
-## Example 
+## GDB-CLI Example 
 
 Execute in one terminal:
 
