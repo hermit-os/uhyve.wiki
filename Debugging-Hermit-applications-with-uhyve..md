@@ -1,6 +1,3 @@
-# Debugging Hermit Applications with Uhyve
-
-
 Uhyve can provide a GDB server for the Hermit-application executed.
 
 Limitations:
@@ -10,7 +7,7 @@ Limitations:
 
 When the parameter `-s <PORT>` (or the env. variable `HERMIT_GDB_PORT=<PORT>`) is passed to Uhyve, Uhyve enables the GDB server and delays the execution until a client connects to that server.
 
-## GDB-CLI Example 
+# GDB-CLI Example 
 
 Execute in one terminal:
 
@@ -44,7 +41,7 @@ Breakpoint 1, 0x0000000001c529c0 in main ()
 
 
 
-## Visual Studio Code / VSCodium / Eclipse Theia
+# Visual Studio Code / VSCodium / Eclipse Theia
 
 In principle, every gdb-capable IDE should be able to debug Hermit applications.
 The repository [hermit-rs](https://github.com/hermit-os/hermit-rs) provides [an example configuration](https://github.com/hermit-os/hermit-rs/tree/master/.vscode) for [Visual Studio Code](https://code.visualstudio.com/), [VSCodium](https://vscodium.com/) or derivatives of [Eclipse Theia](https://theia-ide.org/).
