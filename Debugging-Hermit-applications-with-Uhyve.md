@@ -56,10 +56,10 @@ Our goal is to prepare two workspaces:
 
 Our goal is to have the ability of setting breakpoints in both projects, so as to be able to analyze how Hermit and Uhyve interact with each other (instead of treating the Hermit kernel as a "black box"). Such a setup is particularly useful for analyzing Uhyve's host filesystem access layer, which Hermit supports [using a built-in driver](https://github.com/hermit-os/kernel/blob/main/src/fs/uhyve.rs).
 
-> [!WARN]
+> [!WARNING]
 > This guide assumes that your Rust toolchain is managed by [rustup](https://rustup.rs/) and applies to `x86_64`.
 
-> [!WARN]
+> [!WARNING]
 > This guide might come across as "hacky" to some, but it is intended to serve as a starting point. You might have to make several adjustments to get this setup to work.
 
 ### Uhyve: Environment Preparation
