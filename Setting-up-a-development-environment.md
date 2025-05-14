@@ -17,26 +17,34 @@ The `hermit-rs` contains many examples of Rust application that can be compiled 
 
 These examples expect a copy of the kernel to be present in `hermit-rs`'s repository root. `hermit-rs` ships with a [submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) of the Hermit kernel. It is fetched alongside with `hermit-rs` thanks to the `--recursive-submodules` parameter used above, but, in case you forgot to use it earlier, it can also be fetched using `git submodule update --init --recursive` inside of the `hermit-rs` directory.
 
+In [Debugging Hermit applications with Uhyve](/hermit-os/uhyve/wiki/Debugging-Hermit-applications-with-Uhyve#compiling-test-kernels-against-a-local-kernel-copy), we outline how developers can build the repository's `test-kernels` against a locally cloned copy of the kernel.
+
 # Compiling kernels locally
 
-The Uhyve repository ships with a couple of test kernels used for [integration testing](https://en.wikipedia.org/wiki/Integration_testing) in [tests/test-kernels](https://github.com/hermit-os/uhyve/tree/main/tests/test-kernels). Although it is not required to compile them "by hand" for the tests to work (as `cargo test` takes care of everything for us), you can try compiling them using the following command:
+The Uhyve repository ships with a couple of test kernels used for [integration testing](https://en.wikipedia.org/wiki/Integration_testing) in [tests/test-kernels](https://github.com/hermit-os/uhyve/tree/main/tests/test-kernels).
+
+The test kernels can be built using `cargo test --no-run` (or `cargo test`, but doing so will run the tests as well!).
+
+Alternatively, you can try compiling them using the following command in `tests/test-kernels`:
 
 ```sh
 cargo build -Zbuild-std=std,panic_abort --target x86_64-unknown-hermit
 ```
 
-You should be able to run those kernels with Uhyve:
+[**The Cargo Book**](https://doc.rust-lang.org/cargo/) provides additional explanations on [Cargo Targets](https://doc.rust-lang.org/cargo/reference/cargo-targets.html) and [build-std](https://doc.rust-lang.org/cargo/reference/unstable.html#build-std).
+
+---
+
+The kernels can now be run using Uhyve (built using `cargo build`):
 
 ```sh
-uhyve tests/test-kernels/target/x86_64-unknown-hermit/debug/create_file
-uhyve tests/test-kernels/target/x86_64-unknown-hermit/debug/serial
+./target/debug/uhyve tests/test-kernels/target/x86_64-unknown-hermit/debug/create_file
+./target/debug/uhyve tests/test-kernels/target/x86_64-unknown-hermit/debug/serial
 ```
-
-[**The Cargo Book**](https://doc.rust-lang.org/cargo/) provides additional explanations on [Cargo Targets](https://doc.rust-lang.org/cargo/reference/cargo-targets.html) and [build-std](https://doc.rust-lang.org/cargo/reference/unstable.html#build-std).
 
 # Testing Hermit apps using `cargo run`
 
-As mentioned above, the Uhyve repository ships some binaries that can be used for testing purposes.
+Instead of using `cargo build`, it is also possible to use `cargo run` directly.
 
 ```sh
 cargo run -- data/x86_64/rusty_demo
