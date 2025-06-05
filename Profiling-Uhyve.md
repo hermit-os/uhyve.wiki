@@ -34,9 +34,11 @@ Keep in mind that _both_ the kernel and Uhyve should be built in [release mode](
 
 # Using `uftrace` and `rftrace`
 
+A nightly version of the Rust toolchain must be used, as it is required by the [rftrace][rftrace] dependency.
+
 1. Enable the `instruments` feature in Uhyve. Make sure that your version contains the changes of [Pull Request #991](https://github.com/hermit-os/uhyve/pulls/991).
 2. Build Uhyve using the `-Z instrument-mcount` flag (`RUSTFLAGS="-Z instrument-mcount" cargo build`), as suggested by the [rftrace][rftrace] documentation.
-3. Use a release version of [uftrace](https://github.com/namhyung/uftrace)
+3. Use a release version of [uftrace](https://github.com/namhyung/uftrace).
 4. Try running `sudo uftrace record -a ./target/debug/uhyve ./data/x86_64/hello_world`
 
 After a trace is complete, you should be able to run commands like `uftrace graph` or inspect such files with other tools, such as the [Chrome trace viewer][chrome-traceviewer] or [Firefox Profiler][firefox-profiler]. [The documentation of rftrace][rftrace] mentions additional examples that might be useful to the reader.
