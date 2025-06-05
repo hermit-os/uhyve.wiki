@@ -36,7 +36,7 @@ Keep in mind that _both_ the kernel and Uhyve should be built in [release mode](
 
 A nightly version of the Rust toolchain must be used, as it is required by the [rftrace][rftrace] dependency.
 
-1. Enable the `instruments` feature in Uhyve. Make sure that your version contains the changes of [Pull Request #991](https://github.com/hermit-os/uhyve/pulls/991).
+1. Enable the `instruments` feature in Uhyve. Make sure that your version contains the changes of [Pull Request #991](https://github.com/hermit-os/uhyve/pull/991).
 2. Build Uhyve using the `-Z instrument-mcount` flag (`RUSTFLAGS="-Z instrument-mcount" cargo build`), as suggested by the [rftrace][rftrace] documentation.
 3. Install `uftrace` using a package manager, or compile a *release version* of [uftrace](https://github.com/namhyung/uftrace) from source.
 4. Try running `sudo uftrace record -a ./target/debug/uhyve ./data/x86_64/hello_world`
