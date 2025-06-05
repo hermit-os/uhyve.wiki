@@ -38,7 +38,7 @@ A nightly version of the Rust toolchain must be used, as it is required by the [
 
 1. Enable the `instruments` feature in Uhyve. Make sure that your version contains the changes of [Pull Request #991](https://github.com/hermit-os/uhyve/pulls/991).
 2. Build Uhyve using the `-Z instrument-mcount` flag (`RUSTFLAGS="-Z instrument-mcount" cargo build`), as suggested by the [rftrace][rftrace] documentation.
-3. Use a release version of [uftrace](https://github.com/namhyung/uftrace).
+3. Install `uftrace` using a package manager, or compile a *release version* of [uftrace](https://github.com/namhyung/uftrace) from source.
 4. Try running `sudo uftrace record -a ./target/debug/uhyve ./data/x86_64/hello_world`
 
 After a trace is complete, you should be able to run commands like `uftrace graph` or inspect such files with other tools, such as the [Chrome trace viewer][chrome-traceviewer] or [Firefox Profiler][firefox-profiler]. [The documentation of rftrace][rftrace] mentions additional examples that might be useful to the reader.
