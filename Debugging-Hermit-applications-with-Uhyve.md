@@ -40,6 +40,34 @@ Breakpoint 1, 0x0000000001c529c0 in main ()
 
 ```
 
+# Manual (GDB)
+
+After running `uhyve -s 6677 data/x86_64/hello_c`, it is possible to open an instance of `gdb` and run `target remote :6677` locally to connect to GDB.
+
+However, without having loaded the symbols of the file, this approach is not really useful so far:
+
+![Screenshot of gdb with ?? indicating a lack of symbols](https://github.com/user-attachments/assets/d5274660-cf6a-4fac-9414-28edfccc37ac)
+
+We can load the symbols directly from the ELF file itself using the ELF file itself:
+
+```sh
+readelf -WS hello_c | grep .text | awk '{ print "0x"$5 }'
+```
+
+... which, in this case, should be `0x0000000000800180`.
+
+![Screenshot of the command and the output listed above](https://github.com/user-attachments/assets/c887e83a-0f60-4113-a00a-924b02934a32)
+
+Now, we should be able to use `gdb` as-is.
+
+![image](https://github.com/user-attachments/assets/b89ef176-90cc-430b-8b95-ab1e30b4c08d)
+
+This approach might turn a bit more complicated
+
+(This section was inspired by [this StackOverflow answer][so-answer].)
+
+[so-answer]: https://stackoverflow.com/questions/20380204/how-to-load-multiple-symbol-files-in-gdb
+
 # Visual Studio Code / VSCodium / Eclipse Theia
 
 In principle, every gdb-capable IDE should be able to debug Hermit applications.
