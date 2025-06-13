@@ -13,7 +13,7 @@ When passing the parameter `-s <PORT>` (or the environment variable `HERMIT_GDB_
 Execute in one terminal:
 
 ```bash
-uhyve -s 6677 /path_to_the_unikernel/hello_world
+uhyve -s 6677 /path_to_the_unikernel/hello_world --no-aslr
 ```
 
 Start GDB in another terminal:
@@ -37,50 +37,25 @@ Breakpoint 1, 0x0000000001c529c0 in main ()
 #2  0x0000000001c707ff in hermit::initd (_arg=0) at src/lib.rs:161
 #3  0x0000000001e84c0e in hermit::arch::x86_64::kernel::scheduler::task_entry (func=0x1c70560 <hermit::initd>, arg=0) at src/arch/x86_64/kernel/scheduler.rs:336
 #4  0x0000000000000000 in ?? ()
-
 ```
 
-# Manual (GDB)
+## GDB with ASLR
 
-After running `uhyve -s 6677 data/x86_64/hello_c`, it is possible to open an instance of `gdb` and run `target remote :6677` locally to connect to GDB.
-
-However, without having loaded the symbols of the file, this approach is not really useful so far:
-
-![Screenshot of gdb with ?? indicating a lack of symbols](https://github.com/user-attachments/assets/d5274660-cf6a-4fac-9414-28edfccc37ac)
-
-We can load the symbols directly from the ELF file itself using the ELF file itself:
-
-```sh
-readelf -WS hello_c | grep .text | awk '{ print "0x"$5 }'
-```
-
-... which, in this case, should be `0x0000000000800180`.
-
-![Screenshot of the command and the output listed above](https://github.com/user-attachments/assets/c887e83a-0f60-4113-a00a-924b02934a32)
-
-Before connecting to the remote GDB target, we can use `add-symbol-file hello_c 0x0000000000800180`:
-
-![image](https://github.com/user-attachments/assets/a30f3199-dcdb-413d-b847-bd81b99b3421)
-
-Now, we should be able to use `gdb` as-is:
-
-![image](https://github.com/user-attachments/assets/b89ef176-90cc-430b-8b95-ab1e30b4c08d)
-
-This approach is hacky; but you might be able to automate this as part of your workflow. It might turn a bit more complicated as soon as ASLR in relocatable binaries get involved (which can be disabled using `--no-aslr`).
-
-(This section was inspired by [this StackOverflow answer][so-answer].)
-
-[so-answer]: https://stackoverflow.com/questions/20380204/how-to-load-multiple-symbol-files-in-gdb
-
-## With ASLR
+**TL;DR:** It's complicated. Use `--no-aslr` if possible.
 
 Say that `rusty_demo`'s `.text` section starts in `0x2109c0`. When using ASLR, we can't use `rusty_demo`'s symbols as-is, because the actual symbols are offset by a randomly generated address.
 
-For instance, if our guest address ("offset") is `0x00000000cc400000`, but a symbol is present in `0x38a868`, the guest address of that said symbol will be `0x00000000cc78a868`. However, `add-symbol-file rusty_demo 0x2109c0` will not result in our symbols being shown as-is; GDB needs to be made aware of the offset as well.
+If you were to connect to a remote target manually, without `rust-gdb` (using `gdb`, `target remote :6677`, after having derived the `.text` section location using `readelf -WS hello_c | grep .text`, followed by `add-symbol-file rusty_demo 0x<insert .text location>`), gdb would not be aware of the symbols' offset:
 
-To fix this, we can run `add-symbol-file rusty_demo 0x00000000cc400000+0x2109c0`.
+![Screenshot of gdb without symbols](https://github.com/user-attachments/assets/71335a63-8c53-4080-ae61-b3cf9443605c)
 
-![image](https://github.com/user-attachments/assets/a6077772-8db8-4e6f-84a7-b80a18c69e7c)
+If our guest address ("offset") is `0x00000000cc400000`, but a symbol is present in `0x38a868`, the guest address of that said symbol will be `0x00000000cc78a868`. However, `add-symbol-file rusty_demo 0x2109c0` will not result in our symbols being shown as-is; GDB needs to be made aware of the offset as well. To fix this, we can run `add-symbol-file rusty_demo 0x00000000cc400000+0x2109c0`.
+
+![Screenshot of add-symbol-file with the offset described above](https://github.com/user-attachments/assets/a6077772-8db8-4e6f-84a7-b80a18c69e7c)
+
+You [will probably face issues with vanilla gdb][rustc-dev-gdb]; using `rust-gdb` is heavily suggested.
+
+[rustc-dev-gdb]: https://rustc-dev-guide.rust-lang.org/debugging-support-in-rustc.html#gdb
 
 # Visual Studio Code / VSCodium / Eclipse Theia
 
