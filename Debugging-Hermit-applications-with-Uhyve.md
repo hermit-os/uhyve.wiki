@@ -45,7 +45,7 @@ Breakpoint 1, 0x0000000001c529c0 in main ()
 
 Say that `rusty_demo`'s `.text` section starts in `0x2109c0`. When using ASLR, we can't use `rusty_demo`'s symbols as-is, because the actual symbols are offset by a randomly generated address.
 
-If you were to connect to a remote target manually, without `rust-gdb` (using `gdb`, `target remote :6677`, after having derived the `.text` section location using `readelf -WS hello_c | grep .text`, followed by `add-symbol-file rusty_demo 0x<insert .text location>`), gdb would not be aware of the symbols' offset:
+If you were to connect to a remote target manually, without `rust-gdb` (using `gdb`, `target remote :6677`, after having derived the `.text` section location using `readelf -WS rusty_demo | grep .text`, followed by `add-symbol-file rusty_demo 0x<insert .text location>`), gdb would not be aware of the symbols' offset:
 
 ![Screenshot of gdb without symbols](https://github.com/user-attachments/assets/71335a63-8c53-4080-ae61-b3cf9443605c)
 
@@ -56,6 +56,9 @@ If our guest address ("offset") is `0x00000000cc400000`, but a symbol is present
 This section is meant to illustrate a problem and give context: Using `rust-gdb` is heavily suggested, as you [will probably face other issues with vanilla gdb][rustc-dev-gdb].
 
 [rustc-dev-gdb]: https://rustc-dev-guide.rust-lang.org/debugging-support-in-rustc.html#gdb
+
+> [!INFO]
+> The manual `add-symbol-file` method described above can be useful for debugging Hermit applications authored in the C programming language.
 
 # Visual Studio Code / VSCodium / Eclipse Theia
 
