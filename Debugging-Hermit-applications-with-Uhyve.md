@@ -1,11 +1,12 @@
-Uhyve can provide a GDB server for the Hermit-application executed.
+Uhyve can provide a GDB server for the Hermit application that is being executed.
 
-Limitations:
+This is useful when debugging the functionality of complex applications and their interactions with Uhyve, i.e. simply analyzing hypercalls (while effectively treating the kernels themselves as "black boxes" is insufficient or too impractical).
+
+**Limitations:**
 - Only single-core applications are supported at the moment
 - GDB support only exists on Linux
 
-
-When the parameter `-s <PORT>` (or the env. variable `HERMIT_GDB_PORT=<PORT>`) is passed to Uhyve, Uhyve enables the GDB server and delays the execution until a client connects to that server.
+When passing the parameter `-s <PORT>` (or the environment variable `HERMIT_GDB_PORT=<PORT>`) to Uhyve, Uhyve enables the GDB server and delays the execution until a client connects to that server.
 
 # GDB-CLI Example 
 
