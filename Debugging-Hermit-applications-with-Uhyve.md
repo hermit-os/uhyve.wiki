@@ -57,7 +57,7 @@ This section is meant to illustrate a problem and give context: Using `rust-gdb`
 
 [rustc-dev-gdb]: https://rustc-dev-guide.rust-lang.org/debugging-support-in-rustc.html#gdb
 
-> [!INFO]
+> [!NOTE]
 > The manual `add-symbol-file` method described above can be useful for debugging Hermit applications authored in the C programming language.
 
 # Visual Studio Code / VSCodium / Eclipse Theia
