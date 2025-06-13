@@ -58,19 +58,34 @@ readelf -WS hello_c | grep .text | awk '{ print "0x"$5 }'
 
 ![Screenshot of the command and the output listed above](https://github.com/user-attachments/assets/c887e83a-0f60-4113-a00a-924b02934a32)
 
-Now, we should be able to use `gdb` as-is.
+Before connecting to the remote GDB target, we can use `add-symbol-file hello_c 0x0000000000800180`:
+
+![image](https://github.com/user-attachments/assets/a30f3199-dcdb-413d-b847-bd81b99b3421)
+
+Now, we should be able to use `gdb` as-is:
 
 ![image](https://github.com/user-attachments/assets/b89ef176-90cc-430b-8b95-ab1e30b4c08d)
 
-This approach might turn a bit more complicated
+This approach is hacky; but you might be able to automate this as part of your workflow. It might turn a bit more complicated as soon as ASLR in relocatable binaries get involved (which can be disabled using `--no-aslr`).
 
 (This section was inspired by [this StackOverflow answer][so-answer].)
 
 [so-answer]: https://stackoverflow.com/questions/20380204/how-to-load-multiple-symbol-files-in-gdb
 
+## With ASLR
+
+Say that `rusty_demo`'s `.text` section starts in `0x2109c0`. When using ASLR, we can't use `rusty_demo`'s symbols as-is, because the actual symbols are offset by a randomly generated address.
+
+For instance, if our guest address ("offset") is `0x00000000cc400000`, but a symbol is present in `0x38a868`, the guest address of that said symbol will be `0x00000000cc78a868`. However, `add-symbol-file rusty_demo 0x2109c0` will not result in our symbols being shown as-is; GDB needs to be made aware of the offset as well.
+
+To fix this, we can run `add-symbol-file rusty_demo 0x00000000cc400000+0x2109c0`.
+
+![image](https://github.com/user-attachments/assets/a6077772-8db8-4e6f-84a7-b80a18c69e7c)
+
 # Visual Studio Code / VSCodium / Eclipse Theia
 
 In principle, every gdb-capable IDE should be able to debug Hermit applications.
+
 The repository [hermit-rs](https://github.com/hermit-os/hermit-rs) provides [an example configuration](https://github.com/hermit-os/hermit-rs/tree/master/.vscode) for [Visual Studio Code](https://code.visualstudio.com/), [VSCodium](https://vscodium.com/) or derivatives of [Eclipse Theia](https://theia-ide.org/).
 
 ![Screenshot of Visual Studio Code on macOS debugging the rusty_demo app](https://media.githubusercontent.com/media/hermit-os/uhyve/a91677d9f25c1f5da7eb811fab2bbb6e8a4d2dbf/img/vs_code.png)
