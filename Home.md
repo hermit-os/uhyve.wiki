@@ -4,7 +4,7 @@ The [Uhyve][uhyve] wiki contains detailed usage instructions intended for:
 - developers working on Uhyve
 - users interested in experimenting or tinkering with Uhyve.
 
-As such, the wiki's purpose is to serve as a **knowledge repository** that explains different workflows from the perspective of Uhyve's creators.
+As such, the wiki's purpose is to serve as a **knowledge repository** that explains different workflows from the perspective of Uhyve's creators. Some sections also analyze technical background that serves as a foundation of how Uhyve functions.
 
 [Uhyve][uhyve] is part of the [Hermit unikernel project][hermit-unikernel]. Both Uhyve and Hermit are developed by the [Institute of Automation of Complex Power Systems][acs] at [RWTH Aachen University][rwth].
 
