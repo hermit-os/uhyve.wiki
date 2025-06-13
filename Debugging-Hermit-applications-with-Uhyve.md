@@ -53,7 +53,7 @@ If our guest address ("offset") is `0x00000000cc400000`, but a symbol is present
 
 ![Screenshot of add-symbol-file with the offset described above](https://github.com/user-attachments/assets/a6077772-8db8-4e6f-84a7-b80a18c69e7c)
 
-You [will probably face issues with vanilla gdb][rustc-dev-gdb]; using `rust-gdb` is heavily suggested.
+This section is meant to illustrate a problem and give context: Using `rust-gdb` is heavily suggested, as you [will probably face other issues with vanilla gdb][rustc-dev-gdb].
 
 [rustc-dev-gdb]: https://rustc-dev-guide.rust-lang.org/debugging-support-in-rustc.html#gdb
 
