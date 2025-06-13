@@ -41,7 +41,7 @@ Breakpoint 1, 0x0000000001c529c0 in main ()
 
 ## GDB with ASLR
 
-**TL;DR:** It's complicated. Use `--no-aslr` if possible.
+**TL;DR:** It's complicated. If possible, use `--no-aslr` or the IDE approach.
 
 Say that `rusty_demo`'s `.text` section starts in `0x2109c0`. When using ASLR, we can't use `rusty_demo`'s symbols as-is, because the actual symbols are offset by a randomly generated address.
 
