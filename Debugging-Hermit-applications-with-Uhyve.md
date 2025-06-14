@@ -45,7 +45,10 @@ Breakpoint 1, 0x0000000001c529c0 in main ()
 
 Say that `rusty_demo`'s `.text` section starts in `0x2109c0`. When using ASLR, we can't use `rusty_demo`'s symbols as-is, because the actual symbols are offset by a randomly generated address.
 
-If you were to connect to a remote target manually, without `rust-gdb` (using `gdb`, `target remote :6677`, after having derived the `.text` section location using `readelf -WS rusty_demo | grep .text`, followed by `add-symbol-file rusty_demo 0x<insert .text location>`), gdb would not be aware of the symbols' offset:
+> [!NOTE]
+> Use `readelf -S rusty_demo` to determine the offset of the `.text` section.
+
+If you were to connect to a remote target manually, without `rust-gdb` (using `gdb`, `target remote :6677`, followed by `add-symbol-file rusty_demo 0x<insert .text location>`), gdb would not be aware of the symbols' offset:
 
 ![Screenshot of gdb without symbols](https://github.com/user-attachments/assets/71335a63-8c53-4080-ae61-b3cf9443605c)
 
