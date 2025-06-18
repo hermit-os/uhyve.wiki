@@ -1,9 +1,9 @@
 `binfmt_misc` is a [Linux kernel feature] that lets users invoke files directly.
 
-Assuming that a Uhyve executable can be found on the path `/home/user/ACS/uhyve/target/release/uhyve`, it is possible instruct your kernel to run Hermit images using your build of Uhyve directly by running the following:
+To run Hermit images using a cargo installed Uhyve directly by running the following:
 
 ```sh
-sudo -c sh 'echo ":hermit:M:7:\\xff::/home/user/ACS/uhyve/target/release/uhyve:" > /proc/sys/fs/binfmt_misc/register'
+sudo sh -c "echo :hermit:M:7:\\xff::$HOME/.cargo/bin/uhyve: > /proc/sys/fs/binfmt_misc/register'
 ```
 
 > [!NOTE]
@@ -12,7 +12,7 @@ sudo -c sh 'echo ":hermit:M:7:\\xff::/home/user/ACS/uhyve/target/release/uhyve:"
 [HermitCore documentation]: https://github.com/hermit-os/libhermit?tab=readme-ov-file#starting-applications-with-the-proxy-tool
 [Linux kernel feature]: https://www.kernel.org/doc/html/latest/admin-guide/binfmt-misc.html
 
-Afterwards, you should be able to invoke binaries such as `./data/x86_64/rusty_demo` directly.
+Afterwards, you can invoke kernels such as `./data/x86_64/rusty_demo` directly.
 
 ![Screenshot of rusty_demo kernel running by simply entering ./data/x86_64/rusty_demo in the kernel](https://github.com/user-attachments/assets/ac211d1c-ba78-46b5-b61b-fa91995ab548)
 
