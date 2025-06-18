@@ -1,6 +1,6 @@
-`binfmt_misc` is a [Linux kernel feature] that lets users invoke files directly.
+`binfmt_misc` is a [Linux kernel feature] to register "runners" for certain types of binaries.
 
-To run Hermit images using a cargo installed Uhyve directly by running the following:
+To automatically run Hermit images using a cargo installed Uhyve directly by running the following:
 
 ```sh
 sudo sh -c "echo :hermit:M:7:\\xff::$HOME/.cargo/bin/uhyve: > /proc/sys/fs/binfmt_misc/register'
