@@ -6,9 +6,6 @@ To run Hermit images using a cargo installed Uhyve directly by running the follo
 sudo sh -c "echo :hermit:M:7:\\xff::$HOME/.cargo/bin/uhyve: > /proc/sys/fs/binfmt_misc/register'
 ```
 
-> [!NOTE]
-> *The command above was derived from Hermit's predecessor, the C-based [HermitCore documentation]. Some inaccuracies may be present.* 
-
 [HermitCore documentation]: https://github.com/hermit-os/libhermit?tab=readme-ov-file#starting-applications-with-the-proxy-tool
 [Linux kernel feature]: https://www.kernel.org/doc/html/latest/admin-guide/binfmt-misc.html
 
