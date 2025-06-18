@@ -13,55 +13,10 @@ When passing the parameter `-s <PORT>` (or the environment variable `HERMIT_GDB_
 Execute in one terminal:
 
 ```bash
-uhyve -s 6677 /path_to_the_unikernel/hello_world --no-aslr
+uhyve -s 6677 /path_to_the_unikernel/hello_world
 ```
 
-Start GDB in another terminal:
-
-```
-> rust-gdb /path_to_the_unikernel/hello_world -ex "target remote :6677" -ex "break main"
-GNU gdb (Fedora Linux) 15.2-4.fc41
-Copyright (C) 2024 Free Software Foundation, Inc.
-[...]
-Reading symbols from tests/test-kernels/target/x86_64-unknown-hermit/debug/serial...
-Remote debugging using :6677
-0x0000000001d69cb8 in _start ()
-Breakpoint 1 at 0x1c529c0
-(gdb) c
-Continuing.
-
-Breakpoint 1, 0x0000000001c529c0 in main ()
-(gdb) bt
-#0  0x0000000001c529c0 in main ()
-#1  0x0000000001eaeeab in std::sys::pal::hermit::runtime_entry (argc=1, argv=0x2218d00, env=0x0) at src/sys/pal/hermit/mod.rs:104
-#2  0x0000000001c707ff in hermit::initd (_arg=0) at src/lib.rs:161
-#3  0x0000000001e84c0e in hermit::arch::x86_64::kernel::scheduler::task_entry (func=0x1c70560 <hermit::initd>, arg=0) at src/arch/x86_64/kernel/scheduler.rs:336
-#4  0x0000000000000000 in ?? ()
-```
-
-## GDB with ASLR
-
-**TL;DR:** It's complicated. If possible, use `--no-aslr` or the IDE approach.
-
-Say that `rusty_demo`'s `.text` section starts in `0x2109c0`. When using ASLR, we can't use `rusty_demo`'s symbols as-is, because the actual symbols are offset by a randomly generated address.
-
-> [!NOTE]
-> Use `readelf -S rusty_demo` to determine the offset of the `.text` section.
-
-If you were to connect to a remote target manually, without `rust-gdb` (using `gdb`, `target remote :6677`, followed by `add-symbol-file rusty_demo 0x<insert .text location>`), gdb would not be aware of the symbols' offset:
-
-![Screenshot of gdb without symbols](https://github.com/user-attachments/assets/71335a63-8c53-4080-ae61-b3cf9443605c)
-
-If our guest address ("offset") is `0x00000000cc400000`, but a symbol is present in `0x38a868`, the guest address of that said symbol will be `0x00000000cc78a868`. However, `add-symbol-file rusty_demo 0x2109c0` will not result in our symbols being shown as-is; GDB needs to be made aware of the offset as well. To fix this, we can run `add-symbol-file rusty_demo 0x00000000cc400000+0x2109c0`.
-
-![Screenshot of add-symbol-file with the offset described above](https://github.com/user-attachments/assets/a6077772-8db8-4e6f-84a7-b80a18c69e7c)
-
-This section is meant to illustrate a problem and give context: Using `rust-gdb` is heavily suggested, as you [will probably face other issues with vanilla gdb][rustc-dev-gdb].
-
-[rustc-dev-gdb]: https://rustc-dev-guide.rust-lang.org/debugging-support-in-rustc.html#gdb
-
-> [!NOTE]
-> The manual `add-symbol-file` method described above can be useful for debugging Hermit applications authored in the C programming language.
+Start GDB using `gdb /path_to_the_unikernel/hello_world` followed by `target remote :6677`.
 
 # Visual Studio Code / VSCodium / Eclipse Theia
 
