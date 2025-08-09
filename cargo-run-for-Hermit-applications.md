@@ -1,4 +1,4 @@
-Similarly to [[binfmt]], it is also possible to configure Cargo to execute Hermit applications using Uhyve.
+In a manner that is reminiscent of [[binfmt_misc]], it is also possible to configure Cargo to execute Hermit applications using Uhyve.
 
 This can be done by modifying `.cargo/config.toml` in your home directory:
 
