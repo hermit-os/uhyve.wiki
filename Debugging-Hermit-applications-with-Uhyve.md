@@ -189,6 +189,10 @@ After a GDB connection is initiated between the `gdb-remote` instance and Uhyve,
 > [!NOTE]
 > The screenshots above refer to the kernel `write_to_same_path`, which does not exist "upstream" different from `create` shown in the example configurations above.
 
+### General tips
+
+- If you are investigating a panic inside the kernel using `gdb`, you may save a decent amount of time by doing `break core::result::unwrap_failed` and/or `break hermit::panic`.
+
 ### Troubleshooting
 
 The following problems are currently known:
