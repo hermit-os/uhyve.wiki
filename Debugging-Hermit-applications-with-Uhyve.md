@@ -18,6 +18,17 @@ uhyve -s 6677 /path_to_the_unikernel/hello_world
 
 Start GDB using `gdb /path_to_the_unikernel/hello_world` followed by `target remote :6677`.
 
+# gdbinit
+
+In the working directory, create a file called `.gdbinit` with the following contents:
+
+```
+set confirm off
+target remote :6677
+symbol-file <insert unikernel image here>
+set disassemble-next-line auto
+```
+
 # Visual Studio Code / VSCodium / Eclipse Theia
 
 In principle, every gdb-capable IDE should be able to debug Hermit applications.
