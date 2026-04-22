@@ -38,7 +38,7 @@ sequenceDiagram
         Main-->>Kernel: 
 
     end
-    KVNetDev->>+SendThread: ThreadControlMsg::Star
+    KVNetDev->>+SendThread: ThreadControlMsg::Start
     KVNetDev->>+ReceiveThread: ThreadControlMsg::Start
     KVNetDev-->-Main: 
 
