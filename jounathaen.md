@@ -38,8 +38,8 @@ sequenceDiagram
         Main-->>Kernel: 
 
     end
-    KVNetDev->>+SendThread: ThreadStartMsg::Star
-    KVNetDev->>+ReceiveThread: ThreadStartMsg::Start
+    KVNetDev->>+SendThread: ThreadControlMsg::Star
+    KVNetDev->>+ReceiveThread: ThreadControlMsg::Start
     KVNetDev-->-Main: 
 
     loop data exchange
@@ -53,9 +53,9 @@ sequenceDiagram
     Note over Main,KVNetDev: Terminate Threads:
 
     Main ->>+KVNetDev: drop
-    KVNetDev->>SendThread: ThreadStartMsg::Abort
+    KVNetDev->>SendThread: ThreadControlMsg::Abort
     deactivate SendThread
-    KVNetDev->>ReceiveThread: ThreadStartMsg::Abort
+    KVNetDev->>ReceiveThread: ThreadControlMsg::Abort
     deactivate ReceiveThread
     KVNetDev-->>-Main: 
     deactivate Main
