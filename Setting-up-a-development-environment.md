@@ -52,3 +52,48 @@ cargo run -- data/x86_64/hello_world
 cargo run -- data/x86_64/hello_c
 ```
 
+# Updating the `test-kernels` and sample unikernels on `uhyve-interface` changes, and corresponding testing + release procedure
+
+1. Adjust `uhyve-interface` and push to a remote tree, modify local `kernel` tree's `Cargo.toml` to use updated `uhyve-interface` version, adjust the kernel and implement all the necessary changes (to `uhyve-interface` and Uhyve itself). Some further modifications might be required to:
+   - Hypercall-handling functions called by `r#continue`/creating a new function
+   - Serial port
+   - `src/stats.rs` (so that we can maintain statistics of how many hypercalls were called for a given run)
+   - Pay attention to memory range-related changes and ASLR.
+
+   It is standard practice to maintain backwards compatibility with older versions, primarily by "translating" 'old structs' into 'new structs'.
+   Such an example can be found here: https://github.com/hermit-os/uhyve/blob/c5d573701e479e4ae1c8974bec80742ee928cff0/src/hypercall.rs#L425-L448
+
+   If the integration tests pass, assuming that a kernel version that does not contain your `uhyve-interface`-related modifications is used, you're most likely good to go.
+   Normally, Uhyve's CI pipelines should be a sufficient indicator that everything's working as it's supposed to.
+
+2. If necessary, e.g. due to a backwards incompatible change, modify `tests/test-kernels/Cargo.toml` to use a local tree of `hermit-rs`.
+
+3.
+   ```
+   cd tests/test-kernels
+   HERMIT_MANIFEST_DIR=/path/to/modified/kernel cargo build -Zbuild-std=std,panic_abort --target=$(uname -m)-unknown-hermit
+   ```
+   Draft pull requests can use the draft `uhyve-interface` changes by [overriding dependencies](https://doc.rust-lang.org/cargo/reference/overriding-dependencies.html) (e.g. `[patch.crates-io]`).
+
+4. Repeat the previous steps as necessary until all of Uhyve's test cases pass.
+
+5. Build new test cases that accommodate potentially new hypercalls, confirm that they work.
+
+6. Merge `uhyve-interface` changes to Uhyve tree, publish a new version of the crate on `crates.io`.
+
+7. If you have submitted any draft pull requests to the `kernel` tree, remove the `override`s from `Cargo.toml` and update `Cargo.lock`.
+   Your `kernel` PR should be nearly ready.
+
+8. Confirm, again, that Uhyve's tests pass locally; such tests are not run when submitting PRs to the `kernel`.
+   For good measure, confirm that this is the case on other targets as well.
+   Share results on the pull request to the `kernel`.
+
+9. Your `kernel` pull request should be ready to merge (as long as all tests pass).
+   If feasible, wait for a new release after it is merged.
+
+10. Adjust `test-kernels` to use a version of Hermit that bundles a kernel with the newly merged `uhyve-interface` modifications.
+
+11. Build new Hermit unikernel images from the examples of the [hermit-rs repository] (`hello_world`, `rusty_demo` in the `examples` folder)
+and [hermit-c repository] (`src/hello_world.c`), as described in step 3 above.
+   Then, copy the resulting binaries into `data/${HERMIT_KERNEL_VERSION}/$(uname -m)`, whereas
+   `HERMIT_KERNEL_VERSION="$(cargo metadata -m "$HERMIT_MANIFEST_DIR/Cargo.toml" --format-version 1 | jq -r '.workspace_members | map(select(contains("hermit-kernel@")) | split("@")[1])[0]')"`
